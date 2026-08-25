@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!--
+        Pattern giải thích:
+        %d{HH:mm:ss.SSS}  — Thời gian (giờ:phút:giây.mili)
+        %-5level          — Log level căn trái 5 ký tự (INFO, DEBUG, WARN, ERROR)
+        [%t]              — Tên Thread đang chạy (ví dụ: [main], [pool-1-thread-3])
+        %-40logger{40}    — Tên class logger, rút ngắn còn tối đa 40 ký tự
+        %msg%n            — Nội dung message + xuống dòng
+    -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %-5level [%t] %-30logger{30} %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!--
+        Root level INFO: Hiển thị INFO, WARN, ERROR.
+        Ẩn DEBUG (log từng order trong OrderProcessor) theo mặc định.
+        Để xem log từng order, đổi level thành DEBUG.
+    -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+</configuration>
